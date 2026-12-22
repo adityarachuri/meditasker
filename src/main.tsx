@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import { databaseService } from './services/databaseService';
+import { MaintenanceGate } from './components/Maintenance/MaintenanceGate';
 
 declare global {
   interface Window {
@@ -26,6 +27,8 @@ if (typeof window !== 'undefined') {
 
 createRoot(document.getElementById('root')!).render(
   // <StrictMode> // Disabled for enterprise performance (prevents double rendering)
-  <App />
+  <MaintenanceGate>
+    <App />
+  </MaintenanceGate>
   // </StrictMode>
 );

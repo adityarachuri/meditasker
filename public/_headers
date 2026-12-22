@@ -1,3 +1,11 @@
+# Maintenance-mode assets: never cache the flag, and let the self-contained
+# maintenance page use its inline style/script. See docs/maintenance.md.
+# (Netlify applies the FIRST matching rule, so keep these above the /* block.)
+/maintenance.json
+  Cache-Control: no-store
+/maintenance.html
+  Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'
+
 # Security headers for static hosts that honor a `_headers` file (Cloudflare
 # Pages/Workers, Netlify). Not yet wired to a deploy target for this project;
 # keep this in sync if a CDN/host is added. See README "Getting started".
