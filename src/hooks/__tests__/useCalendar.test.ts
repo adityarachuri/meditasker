@@ -72,7 +72,7 @@ describe('useCalendar Hook', () => {
       result.current.navigatePrevious();
     });
 
-    expect(result.current.view.date.getMonth()).toBe(initialDate.getMonth() - 1);
+    expect(result.current.view.date.getMonth()).toBe((initialDate.getMonth() + 11) % 12);
   });
 
   it('navigates to next period', () => {
@@ -83,7 +83,7 @@ describe('useCalendar Hook', () => {
       result.current.navigateNext();
     });
 
-    expect(result.current.view.date.getMonth()).toBe(initialDate.getMonth() + 1);
+    expect(result.current.view.date.getMonth()).toBe((initialDate.getMonth() + 1) % 12);
   });
 
   it('navigates to today', () => {

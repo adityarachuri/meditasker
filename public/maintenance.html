@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Maintenance — we’ll be right back</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+  }
+  .card {
+    max-width: 34rem;
+    margin: 2rem;
+    padding: 2.5rem;
+    text-align: center;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 1rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .75rem; }
+  p { line-height: 1.6; color: #cbd5e1; }
+  .since { font-size: .85rem; color: #94a3b8; }
+  .status {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    background: #7c2d12;
+    color: #fed7aa;
+  }
+  .status.ok { background: #14532d; color: #bbf7d0; }
+  a { color: #93c5fd; }
+</style>
+</head>
+<body>
+<main class="card" role="alert" aria-live="assertive">
+  <h1>We’ll be right back</h1>
+  <p class="msg" id="m-message">We are performing scheduled maintenance. Please check back soon.</p>
+  <p class="since" id="m-since" hidden>Under maintenance since <time id="m-since-time"></time></p>
+  <p><span class="status" id="m-status">Maintenance in progress</span></p>
+  <p><a href="/" id="m-reload">Reload</a></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var msgEl = document.getElementById('m-message');
+  var sinceEl = document.getElementById('m-since');
+  var sinceTime = document.getElementById('m-since-time');
+  var statusEl = document.getElementById('m-status');
+  var reload = document.getElementById('m-reload');
+  function flagUrl() {
+    try { return new URL('maintenance.json', document.baseURI).toString(); }
+    catch (err) { return 'maintenance.json'; }
+  }
+  function render(status) {
+    var enabled = !!(status && status.enabled);
+    if (status && typeof status.message === 'string' && status.message.length > 0) {
+      msgEl.textContent = status.message;
+    }
+    if (enabled && typeof status.since === 'string' && status.since) {
+      sinceEl.hidden = false;
+      sinceTime.textContent = status.since;
+      sinceTime.setAttribute('dateTime', status.since);
+    } else {
+      sinceEl.hidden = true;
+    }
+    statusEl.textContent = enabled ? 'Maintenance in progress' : 'Maintenance has ended';
+    statusEl.className = enabled ? 'status' : 'status ok';
+    reload.textContent = enabled ? 'Reload' : 'Back to the site';
+  }
+  function check() {
+    if (typeof fetch !== 'function') { render(null); return; }
+    fetch(flagUrl(), { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(render)
+      .catch(function () { render(null); });
+  }
+  try { reload.href = new URL('.', document.baseURI).toString(); } catch (err) { /* keep href="/" */ }
+  reload.addEventListener('click', function (event) {
+    event.preventDefault();
+    window.location.reload();
+  });
+  check();
+  setInterval(check, 15000);
+})();
+</script>
+</body>
+</html>
