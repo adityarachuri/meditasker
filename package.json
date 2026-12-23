@@ -22,7 +22,8 @@
     "test:coverage": "jest --coverage",
     "type-check": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
     "audit": "npm audit --audit-level=high",
-    "production-readiness": "node scripts/production-readiness.mjs"
+    "production-readiness": "node scripts/production-readiness.mjs",
+    "postbuild": "node scripts/generate-sw.mjs"
   },
   "overrides": {
     "jest": "^29.7.0",
