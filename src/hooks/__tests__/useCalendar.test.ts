@@ -7,6 +7,17 @@ jest.mock('../../services/calendarService');
 
 const mockCalendarService = calendarService as jest.Mocked<typeof calendarService>;
 
+// Day arithmetic must wrap across month/year boundaries. Comparing getDate()
+// against naive `initialDate.getDate() +/- N` breaks whenever the target day
+// falls in the next/previous month (e.g. +7 from the 25th onward, -1 on the
+// 1st). Compute the expected date with setDate, which rolls over correctly,
+// and compare full dates so month/year mistakes are caught too.
+const shiftDays = (date: Date, days: number): Date => {
+  const shifted = new Date(date);
+  shifted.setDate(shifted.getDate() + days);
+  return shifted;
+};
+
 describe('useCalendar Hook', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -245,7 +256,7 @@ describe('useCalendar Hook', () => {
       result.current.navigateNext();
     });
 
-    expect(result.current.view.date.getDate()).toBe(initialDate.getDate() + 1);
+    expect(result.current.view.date.toDateString()).toBe(shiftDays(initialDate, 1).toDateString());
 
     // Test week view navigation
     act(() => {
@@ -257,7 +268,7 @@ describe('useCalendar Hook', () => {
       result.current.navigateNext();
     });
 
-    expect(result.current.view.date.getDate()).toBe(initialDate.getDate() + 7);
+    expect(result.current.view.date.toDateString()).toBe(shiftDays(initialDate, 7).toDateString());
   });
 
   it('handles errors gracefully', async () => {
@@ -346,7 +357,7 @@ describe('useCalendar Hook', () => {
       result.current.navigatePrevious();
     });
 
-    expect(result.current.view.date.getDate()).toBe(initialDate.getDate() - 1);
+    expect(result.current.view.date.toDateString()).toBe(shiftDays(initialDate, -1).toDateString());
   });
 
   it('navigates to the previous period for the week view', () => {
@@ -361,7 +372,7 @@ describe('useCalendar Hook', () => {
       result.current.navigatePrevious();
     });
 
-    expect(result.current.view.date.getDate()).toBe(initialDate.getDate() - 7);
+    expect(result.current.view.date.toDateString()).toBe(shiftDays(initialDate, -7).toDateString());
   });
 
   it('navigates previous/next for the agenda view', () => {
@@ -375,13 +386,13 @@ describe('useCalendar Hook', () => {
     act(() => {
       result.current.navigatePrevious();
     });
-    expect(result.current.view.date.getDate()).toBe(initialDate.getDate() - 7);
+    expect(result.current.view.date.toDateString()).toBe(shiftDays(initialDate, -7).toDateString());
 
     act(() => {
       result.current.navigateToDate(initialDate);
       result.current.navigateNext();
     });
-    expect(result.current.view.date.getDate()).toBe(initialDate.getDate() + 7);
+    expect(result.current.view.date.toDateString()).toBe(shiftDays(initialDate, 7).toDateString());
   });
 
   it('computes a date range for every view type, including an unrecognized one', async () => {
