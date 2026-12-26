@@ -1,0 +1,41 @@
+{
+  "runId": "2026-12-22_04-27-03-655_UTC",
+  "generatedAt": "2026-12-22T04:27:03.655Z",
+  "overallStatus": "fail",
+  "git": {
+    "branch": "feat/maintenance-page",
+    "commit": "b928ada"
+  },
+  "checks": [
+    {
+      "id": "lint",
+      "command": "npm run lint",
+      "status": "pass",
+      "exitCode": 0,
+      "startedAt": "2026-12-22T04:27:03.660Z",
+      "endedAt": "2026-12-22T04:27:44.773Z",
+      "durationMs": 41113,
+      "logFile": "lint.log"
+    },
+    {
+      "id": "type-check",
+      "command": "npm run type-check",
+      "status": "fail",
+      "exitCode": 2,
+      "startedAt": "2026-12-22T04:27:44.822Z",
+      "endedAt": "2026-12-22T04:29:22.030Z",
+      "durationMs": 97219,
+      "logFile": "type-check.log"
+    }
+  ],
+  "steps": {
+    "step1": "fail",
+    "step2": "fail",
+    "step3": "fail",
+    "step4": "fail"
+  },
+  "retention": {
+    "maxRuns": 20,
+    "prunedRunIds": []
+  }
+}
