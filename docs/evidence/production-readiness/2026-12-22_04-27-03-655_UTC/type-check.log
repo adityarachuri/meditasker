@@ -1,0 +1,6 @@
+npm notice run meditasker@1.0.0 type-check
+npm notice run tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json
+src/lib/__tests__/maintenance.test.ts(120,51): error TS2352: Conversion of type '{ ok: true; status: number; json: () => Promise<never>; }' to type 'Response' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ ok: true; status: number; json: () => Promise<never>; }' is missing the following properties from type 'Response': headers, redirected, statusText, type, and 9 more.
+src/lib/maintenance.ts(98,3): error TS2559: Type 'ImportMetaEnv' has no properties in common with type 'MaintenanceBuildEnv'.
+src/lib/maintenance.ts(115,3): error TS2559: Type 'ImportMetaEnv' has no properties in common with type 'MaintenanceBuildEnv'.
